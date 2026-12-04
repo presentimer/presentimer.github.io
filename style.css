@@ -49,6 +49,12 @@ section#controller {
   font-size: 20px;
 }
 
+div#buttonRow {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
 button {
   display: inline-block;
   padding: 0.5em 1em;
