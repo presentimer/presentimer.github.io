@@ -74,14 +74,14 @@ button:disabled {
 }
 
 button#fullscreen {
-	position: fixed;
-	left: 24px;
-	bottom: 24px;
-	width: auto;
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  width: auto;
 }
 
 button#fullscreen[hidden] {
-	display: none;
+  display: none;
 }
 
 table {
