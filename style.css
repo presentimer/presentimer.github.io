@@ -73,6 +73,17 @@ button:disabled {
   border-bottom: solid 4px #9e9e9e;
 }
 
+button#fullscreen {
+	position: fixed;
+	left: 24px;
+	bottom: 24px;
+	width: auto;
+}
+
+button#fullscreen[hidden] {
+	display: none;
+}
+
 table {
   margin: 15px auto 19px;
 }
@@ -94,18 +105,26 @@ input[type="tel"] {
 }
 
 section#wrapWrapper {
-  position: absolute;
+  position: fixed;
   top: 0;
   right: 0;
-  height: 75vh;
+  bottom: 24px;
   width: 205px;
   padding-right: 24px;
+  display: flex;
+  flex-direction: column;
 }
 
 ol#wrapList {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   overflow-y: scroll;
+}
+
+button#wrap {
+  align-self: center;
+  flex-shrink: 0;
 }
 
 ol#wrapList::-webkit-scrollbar {

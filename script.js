@@ -11,6 +11,7 @@ const stopBtn = document.getElementById("stop");
 const resetBtn = document.getElementById("reset");
 const bellBtn = document.getElementById("bell");
 const wrapBtn = document.getElementById("wrap");
+const fullscreenBtn = document.getElementById("fullscreen");
 
 const limitField = document.getElementById("limitField");
 const minPass1 = document.getElementById("minutesPass1");
@@ -276,6 +277,24 @@ const updateLimit = () => {
   setupTimer();
 };
 
+const updateFullscreenButton = () => {
+  fullscreenBtn.textContent = document.fullscreenElement
+	? "全画面を解除"
+	: "全画面";
+};
+
+const toggleFullscreen = async () => {
+  try {
+	if( document.fullscreenElement) {
+	  await document.exitFullscreen();
+	} else {
+	  await document.documentElement.requestFullscreen();
+	}
+  } catch {
+	window.alert("全画面に切り替えられませんでした");
+  }
+};
+
 window.addEventListener("load", () => {
   setupValues();
   setupUI();
@@ -284,6 +303,12 @@ window.addEventListener("load", () => {
   resetBtn.addEventListener("click", resetTimer, false);
   bellBtn.addEventListener("click", callBell, false);
   wrapBtn.addEventListener("click", addWrap, false);
+  if (document.fullscreenEnabled) {
+	fullscreenBtn.hidden = false;
+	updateFullscreenButton();
+	fullscreenBtn.addEventListener("click", toggleFullscreen, false);
+	document.addEventListener("fullscreenchange", updateFullscreenButton, false);
+  }
   for (let minPass of minPassArray) {
     minPass.addEventListener("input", updatePass, false);
   }
